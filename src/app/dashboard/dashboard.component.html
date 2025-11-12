@@ -1,0 +1,72 @@
+<div class="container mt-5">
+    <h2>Dashboard</h2>
+    
+    <form [formGroup]="profileForm" (ngSubmit)="proceedToSignUp()" class="mt-4">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="firstName" class="form-label">First Name</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="firstName" 
+            formControlName="firstName"
+            [class.is-invalid]="profileForm.get('firstName')?.invalid && profileForm.get('firstName')?.touched">
+          <div class="invalid-feedback">
+            First name is required and must be at least 2 characters
+          </div>
+        </div>
+  
+        <div class="col-md-6 mb-3">
+          <label for="lastName" class="form-label">Last Name</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="lastName" 
+            formControlName="lastName"
+            [class.is-invalid]="profileForm.get('lastName')?.invalid && profileForm.get('lastName')?.touched">
+          <div class="invalid-feedback">Last name is required</div>
+        </div>
+      </div>
+  
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input 
+          type="email" 
+          class="form-control" 
+          id="email" 
+          formControlName="email"
+          [class.is-invalid]="profileForm.get('email')?.invalid && profileForm.get('email')?.touched">
+        <div class="invalid-feedback">Valid email is required</div>
+      </div>
+  
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone Number</label>
+        <input 
+          type="tel" 
+          class="form-control" 
+          id="phone" 
+          formControlName="phone"
+          [class.is-invalid]="profileForm.get('phone')?.invalid && profileForm.get('phone')?.touched"
+          placeholder="10 digits">
+        <div class="invalid-feedback">Phone must be 10 digits</div>
+      </div>
+  
+      <div class="mb-3">
+        <label for="bio" class="form-label">Bio</label>
+        <textarea 
+          class="form-control" 
+          id="bio" 
+          rows="3" 
+          formControlName="bio"
+          placeholder="Tell us about yourself...">
+        </textarea>
+      </div>
+  
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="profileForm.invalid">
+        Save & Logout
+      </button>
+    </form>
+  </div>
